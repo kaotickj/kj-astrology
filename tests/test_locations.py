@@ -55,12 +55,14 @@ def test_select_place_populates_window(monkeypatch):
             return QDialog.DialogCode.Accepted
     monkeypatch.setattr(app, "LocationDialog", FakeDialog)
     window = app.Window()
-    original = window.instant.text()
+    original = (window.birth_date.date(), window.birth_time.time())
     window.lookup_birthplace()
     assert window.lat.value() == place.latitude
     assert window.lon.value() == place.longitude
     assert place.label in window.birthplace.text()
-    assert window.instant.text() == original
+    assert (window.birth_date.date(), window.birth_time.time()) == original
+    assert window.birth_zone.currentText() == place.timezone
     window.lat.setValue(20.0)
     assert "Manual" in window.birthplace.text()
+    assert not window.birth_zone.currentText()
     window.close()

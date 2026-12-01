@@ -23,3 +23,7 @@ No license fee is charged by the project. Recipients must receive the applicable
 ## Location lookup
 
 Optional online location results: GeoNames via Open-Meteo, CC BY 4.0. Selected fields are extracted and coordinates rounded for display. See docs/birthplace-lookup.md for source URLs, service terms and privacy details.
+
+## Time zone data
+
+Civil time conversion uses Python zoneinfo with system IANA time zone data on Linux and the tzdata package on Windows. See https://www.iana.org/time-zones and https://pypi.org/project/tzdata/ for source and licensing information; preserve relevant notices when distributing.

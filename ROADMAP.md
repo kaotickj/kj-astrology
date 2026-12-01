@@ -3,7 +3,7 @@
 - [x] Establish architecture and initial natal wheel prototype.
 - [ ] Validate natal ephemerides and house cusps against independent fixtures.
 - [x] Implement optional online birthplace search and coordinate selection (see docs/birthplace-lookup.md).
-- [ ] Add IANA time zones and ambiguous/nonexistent local-time handling.
+- [x] Implement local date/time input, IANA time zones and ambiguous/nonexistent local-time handling.
 - [ ] SQLite profile management, import/export, privacy controls.
 - [ ] Source-reviewed planet/sign/house/aspect natal report corpus with citations.
 - [ ] Configurable aspect orbs and proportional/non-proportional houses.
