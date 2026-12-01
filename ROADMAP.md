@@ -9,6 +9,8 @@
 - [ ] Single, dual and triple wheels; synastry and transit overlays.
 - [ ] Secondary progressions, solar/lunar returns, planetary hours and legacy data views.
 - [ ] Printable reports, chart headers and accessible UI.
-- [ ] Confirm licensing; CI and signed or documented Linux/Windows distributions.
+- [x] Select AGPL-3.0-only for project code and free AGPL Swiss Ephemeris licensing.
+- [ ] Verify dependency license compliance, corresponding source and notices for release packages.
+- [ ] Validate CI and prepare signed or documented Linux/Windows distributions.
 
 Each feature requires tests and documented limitations before release.
