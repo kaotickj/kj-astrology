@@ -4,13 +4,14 @@ from pathlib import Path
 import sys
 from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
     QFormLayout, QLineEdit, QDoubleSpinBox, QComboBox, QPushButton, QTabWidget,
-    QPlainTextEdit, QFileDialog, QMessageBox, QSplitter)
+    QPlainTextEdit, QFileDialog, QMessageBox, QSplitter, QLabel, QDialog)
 from PySide6.QtCore import Qt
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg, NavigationToolbar2QT
 from .calculation import calculate, HOUSE_SYSTEMS, house_of
 from .wheel import draw_wheel
 from .interpretations import report
+from .location_dialog import LocationDialog
 
 class Window(QMainWindow):
     def __init__(self):
@@ -35,6 +36,14 @@ class Window(QMainWindow):
         self.house.addItems(HOUSE_SYSTEMS.keys())
         form.addRow("Name", self.name)
         form.addRow("Birth instant (ISO 8601)", self.instant)
+        self.birthplace = QLabel("Manual coordinates")
+        self.birthplace.setWordWrap(True)
+        lookup = QPushButton("Find birthplace (online)")
+        lookup.clicked.connect(self.lookup_birthplace)
+        form.addRow("Place of birth", self.birthplace)
+        form.addRow(lookup)
+        self.lat.valueChanged.connect(self.coordinates_edited)
+        self.lon.valueChanged.connect(self.coordinates_edited)
         form.addRow("Latitude (north +)", self.lat)
         form.addRow("Longitude (east +)", self.lon)
         form.addRow("House system", self.house)
@@ -63,6 +72,23 @@ class Window(QMainWindow):
         root.setStretchFactor(1,1)
         self.statusBar().showMessage("Enter birth details; default values are an example only.")
 
+    def coordinates_edited(self, _value):
+        self.birthplace.setText("Manual coordinates")
+        self.birthplace.setToolTip("")
+
+    def lookup_birthplace(self):
+        dialog = LocationDialog(self)
+        if dialog.exec() == QDialog.DialogCode.Accepted and dialog.selected_place:
+            place = dialog.selected_place
+            self.lat.setValue(place.latitude)
+            self.lon.setValue(place.longitude)
+            self.birthplace.setTextFormat(Qt.TextFormat.PlainText)
+            self.birthplace.setText(place.label)
+            self.birthplace.setToolTip(
+                f"Location: GeoNames via Open-Meteo (CC BY 4.0). "
+                f"Time zone: {place.timezone or 'unavailable'}; birth offset is unchanged.")
+            self.statusBar().showMessage("Birthplace selected; verify the birth time offset.")
+
     def refresh(self):
         try:
             instant = datetime.fromisoformat(self.instant.text().strip())
@@ -72,6 +98,7 @@ class Window(QMainWindow):
             self.canvas.draw()
             lines = [f"UTC: {chart.utc.isoformat()}",
                      f"Tropical / Moshier / {chart.system}",
+                     f"Coordinates: {chart.latitude:.4f}, {chart.longitude:.4f}",
                      f"ASC {chart.ascendant:.3f}° | MC {chart.mc:.3f}°",""]
             for p in chart.planets:
                 lines.append(f"{p.name:10} {p.display} | House {house_of(p.longitude, chart.cusps)}"

@@ -19,3 +19,7 @@ See SOURCES.md for edition-level attribution and public-domain basis. Public-dom
 ## Distribution
 
 No license fee is charged by the project. Recipients must receive the applicable license information and access to corresponding source as required by the AGPL and other applicable licenses. The repository may remain private during development; a private repository alone is not a substitute for supplying source to recipients of distributed binaries.
+
+## Location lookup
+
+Optional online location results: GeoNames via Open-Meteo, CC BY 4.0. Selected fields are extracted and coordinates rounded for display. See docs/birthplace-lookup.md for source URLs, service terms and privacy details.
