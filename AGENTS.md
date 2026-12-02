@@ -8,3 +8,5 @@
 - Test numerical results against independent references before release; test boundary conditions and chart rendering. No release until dependency license compliance is verified.
 
 - Project code is AGPL-3.0-only; use the free AGPL Swiss Ephemeris route. Preserve third-party notices and supply corresponding source and build instructions with distributions as required. Verify Qt/PySide6 module licensing and packaging obligations before releasing binaries. Keep historical public-domain material and dependency notices separately attributed. No commercial licensing expenditure without explicit authorization.
+
+- Increment the canonical version in pyproject.toml for each PR that changes application source, runtime dependencies or Linux installer inputs. Verify Debian package version ordering against main before merging; never distribute different application builds with the same package version. Update installer examples for the new version and build from merged main. Do not rely on users forcing reinstalls.

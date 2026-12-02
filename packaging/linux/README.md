@@ -15,9 +15,11 @@ Actions **Linux installer** run. Verify integrity inside the extracted folder:
 
 ```sh
 sha256sum -c SHA256SUMS
-sudo apt install ./kj-astrology_0.1.0~dev0_amd64.deb
+sudo apt install ./kj-astrology_0.1.0~dev1_amd64.deb
 kj-astrology
 ```
+
+APT upgrades an existing installation automatically when the downloaded package has a higher version. Verify the installed version with `dpkg-query -W kj-astrology`. Prefer artifacts from successful runs on the merged `main` branch.
 
 The desktop launcher is also available in the application menu. For a
 headless smoke check:
