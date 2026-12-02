@@ -21,6 +21,15 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends ca-certificates git build-essential python3-dev python3-venv python3-pip python3-setuptools python3-wheel desktop-file-utils
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify package version increases for application changes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          python3 packaging/linux/check-version.py "$BASE_SHA"
       - name: Build Debian package and corresponding source
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -41,6 +50,6 @@ jobs:
           test ! -e /usr/lib/kj-astrology/launch.py
       - uses: actions/upload-artifact@v4
         with:
-          name: kj-astrology-debian13-amd64
+          name: kj-astrology-debian13-amd64-${{ github.sha }}
           path: dist/linux/
           if-no-files-found: error
