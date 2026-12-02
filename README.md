@@ -13,9 +13,9 @@ python -m pip install -e .
 kj-astrology
 ```
 
-Enter a birth instant in UTC, geographic latitude and east-positive longitude, select a house system, and calculate. The chart wheel, positions, aspects and preliminary historical planet keywords appear together. Export the chart to PNG, SVG or PDF.
+Enter the birth date and local AM/PM time, select the birthplace using the optional location lookup (or enter coordinates and select the time zone manually), choose a house system, and calculate. UTC conversion occurs internally using historical IANA time zone rules. See [birthplace lookup](docs/birthplace-lookup.md). The chart wheel, positions, aspects and preliminary historical planet keywords appear together. Export the chart to PNG, SVG or PDF.
 
-This first increment is not a replacement for all legacy features. Local time conversion, saved profiles, natal placement-specific interpretations, multiple wheels, transits, progressions, returns, planetary hours and installers remain outstanding. See ROADMAP.md.
+This first increment is not a replacement for all legacy features. Saved profiles, natal placement-specific interpretations, multiple wheels, transits, progressions, returns, and planetary hours remain outstanding. See ROADMAP.md.
 
 Astrological interpretations are historical symbolic traditions, not scientifically established predictions or medical advice.
 

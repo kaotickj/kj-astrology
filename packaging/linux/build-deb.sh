@@ -31,6 +31,7 @@ install -m 644 packaging/linux/kj-astrology.desktop "$root/usr/share/application
 install -m 644 packaging/linux/kj-astrology.svg "$root/usr/share/icons/hicolor/scalable/apps/"
 install -m 644 LICENSE NOTICE.md SOURCES.md README.md "$doc/"
 install -m 644 packaging/linux/copyright "$doc/copyright"
+install -m 644 docs/birthplace-lookup.md "$doc/"
 
 # Build only the dependency unavailable as a Debian Python package.
 # Do not pip-install into system Python or run pip in a maintainer script.
@@ -55,7 +56,7 @@ Architecture: $arch
 Maintainer: KJ Astrology contributors
 Section: science
 Priority: optional
-Depends: python3 (>= 3.13), python3 (<< 3.14), python3-matplotlib (>= 3.8), python3-pyside6.qtwidgets (>= 6.6), python3-pyside6.qtgui, python3-pyside6.qtcore, qt6-qpa-plugins, libc6 (>= 2.41), libstdc++6, libgcc-s1, libsqlite3-0
+Depends: python3 (>= 3.13), python3 (<< 3.14), python3-matplotlib (>= 3.8), python3-pyside6.qtwidgets (>= 6.6), python3-pyside6.qtgui, python3-pyside6.qtcore, qt6-qpa-plugins, libc6 (>= 2.41), libstdc++6, libgcc-s1, libsqlite3-0, tzdata, ca-certificates
 Homepage: https://github.com/kaotickj/kj-astrology
 Description: Offline natal astrology desktop application
  KJ Astrology combines natal calculations, chart wheels, aspects,
