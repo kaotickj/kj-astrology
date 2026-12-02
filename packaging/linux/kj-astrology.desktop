@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=KJ Astrology
+Comment=Calculate and visualize natal astrology charts
+Exec=kj-astrology
+Icon=kj-astrology
+Terminal=false
+Categories=Education;Science;
+Keywords=Astrology;Natal;Chart;Ephemeris;
+StartupNotify=true

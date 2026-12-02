@@ -1,0 +1,46 @@
+name: Linux installer
+on:
+  push:
+    branches: [main, linux-installer]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  debian13-amd64:
+    runs-on: ubuntu-latest
+    container: debian:13
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git build-essential python3-dev python3-venv python3-pip python3-setuptools python3-wheel desktop-file-utils
+      - uses: actions/checkout@v4
+      - name: Build Debian package and corresponding source
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          bash packaging/linux/build-deb.sh
+      - name: Install and validate package
+        run: |
+          apt-get install -y ./dist/linux/kj-astrology_*.deb python3-pytest
+          dpkg-query -W kj-astrology
+          desktop-file-validate /usr/share/applications/kj-astrology.desktop
+          QT_QPA_PLATFORM=offscreen kj-astrology --self-test
+          QT_QPA_PLATFORM=offscreen MPLBACKEND=Agg PYTHONPATH=/usr/lib/kj-astrology python3 -m pytest -q tests
+          (cd dist/linux && sha256sum -c SHA256SUMS)
+      - name: Verify uninstall
+        run: |
+          apt-get remove -y kj-astrology
+          test ! -e /usr/bin/kj-astrology
+          test ! -e /usr/share/applications/kj-astrology.desktop
+          test ! -e /usr/lib/kj-astrology/launch.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kj-astrology-debian13-amd64
+          path: dist/linux/
+          if-no-files-found: error

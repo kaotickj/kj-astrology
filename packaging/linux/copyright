@@ -1,0 +1,9 @@
+KJ Astrology is licensed under AGPL-3.0-only.
+The complete license is in /usr/share/doc/kj-astrology/LICENSE.
+See NOTICE.md and SOURCES.md in that directory for attribution.
+
+Bundled pyswisseph 2.10.3.2 is distributed under its upstream AGPL licensing
+terms. Its upstream source archive is included in this directory and
+its wheel metadata and notices are retained in /usr/lib/kj-astrology.
+Other runtime dependencies are supplied separately by Debian; see their
+respective /usr/share/doc package copyright files.
