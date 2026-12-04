@@ -1,14 +1,13 @@
 """Portable launcher and packaged application smoke test."""
 from datetime import datetime, timezone
-import os
 from pathlib import Path
+import ssl
 import sys
 from tempfile import TemporaryDirectory
 from zoneinfo import ZoneInfo
 
 
 def self_test(result):
-    os.environ["QT_QPA_PLATFORM"] = "offscreen"
     from PySide6.QtWidgets import QApplication
     from kj_astrology.app import Window
     from kj_astrology.calculation import calculate
@@ -20,6 +19,7 @@ def self_test(result):
     app.processEvents()
     moment = datetime(2000, 1, 1, 12, tzinfo=timezone.utc)
     assert moment.astimezone(ZoneInfo("America/New_York")).hour == 7
+    assert ssl.create_default_context().cert_store_stats()["x509_ca"] > 0
     chart = calculate("Windows portable smoke", moment, 40, -74)
     assert len(chart.planets) == 10 and len(chart.cusps) == 12
     assert 279 < chart.planets[0].longitude < 282
@@ -30,7 +30,7 @@ def self_test(result):
         window.figure.savefig(exported)
         assert exported.stat().st_size > 1000
     window.close()
-    result.write_text("Passed native startup, Swiss Ephemeris, time zone data and chart export.\n", encoding="utf-8")
+    result.write_text("Passed native startup, Swiss Ephemeris, time zone data, TLS initialization and chart export.\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
