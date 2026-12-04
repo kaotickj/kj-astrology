@@ -23,6 +23,10 @@ Astrological interpretations are historical symbolic traditions, not scientifica
 
 A Debian 13 amd64 development-preview package is built and installation-tested by the Linux installer workflow. See [installer instructions](packaging/linux/README.md) and [Actions](https://github.com/kaotickj/kj-astrology/actions/workflows/linux-installer.yml). Other distributions are not yet verified.
 
+## Windows portable
+
+Extract the Windows x64 ZIP from the [releases page](https://github.com/kaotickj/kj-astrology/releases) and open `KJ-Astrology.exe`. See the [portable build and license information](packaging/windows/README.md).
+
 ## License
 
 KJ Astrology is free and open-source software under the GNU Affero General Public License, version 3 only (AGPL-3.0-only). See [LICENSE](LICENSE). No commercial Swiss Ephemeris license is planned. Historical source material is separately identified in [SOURCES.md](SOURCES.md); third-party software retains its own licensing terms. See [NOTICE.md](NOTICE.md) for attribution and release requirements. No legacy executable, font or interpretation database is included.
