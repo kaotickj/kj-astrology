@@ -113,7 +113,7 @@ def package():
     WORK.mkdir(parents=True, exist_ok=True)
 
     run(sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
-        "--onedir", "--windowed", "--name", "KJ-Astrology",
+        "--onedir", "--windowed", "--disable-windowed-traceback", "--name", "KJ-Astrology",
         "--paths", str(ROOT / "src"), "--collect-data", "tzdata",
         "--distpath", str(WORK / "portable"), "--workpath", str(WORK / "pyinstaller"),
         "--specpath", str(WORK), str(WINDOWS / "launch.py"))
@@ -121,9 +121,14 @@ def package():
     prune_optional_qt_components(package_dir)
     result = WORK / "portable-self-test.txt"
     result.unlink(missing_ok=True)
-    run(str(package_dir / "KJ-Astrology.exe"), "--self-test", str(result), timeout=45,
-        env={**os.environ, "QT_QPA_PLATFORM": "windows"})
-    print(result.read_text(encoding="utf-8").strip())
+    try:
+        run(str(package_dir / "KJ-Astrology.exe"), "--self-test", str(result), timeout=45,
+            env={**os.environ, "QT_QPA_PLATFORM": "offscreen"})
+    finally:
+        if result.is_file():
+            print(result.read_text(encoding="utf-8").strip())
+    if not result.is_file():
+        raise RuntimeError("The packaged smoke test produced no result.")
 
     for file in ("LICENSE", "NOTICE.md", "SOURCES.md", "README.md"):
         shutil.copy2(ROOT / file, package_dir)

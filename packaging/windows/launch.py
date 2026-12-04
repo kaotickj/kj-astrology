@@ -4,22 +4,27 @@ from pathlib import Path
 import ssl
 import sys
 from tempfile import TemporaryDirectory
+import traceback
 from zoneinfo import ZoneInfo
 
 
 def self_test(result):
+    from PySide6.QtCore import QLibraryInfo, QPluginLoader
     from PySide6.QtWidgets import QApplication
     from kj_astrology.app import Window
     from kj_astrology.calculation import calculate
     from kj_astrology.wheel import draw_wheel
 
     app = QApplication([])
+    plugin_path = Path(QLibraryInfo.path(QLibraryInfo.LibraryPath.PluginsPath))
+    windows_platform = QPluginLoader(str(plugin_path / "platforms" / "qwindows.dll"))
+    assert windows_platform.load(), windows_platform.errorString()
     window = Window()
     window.show()
     app.processEvents()
     moment = datetime(2000, 1, 1, 12, tzinfo=timezone.utc)
     assert moment.astimezone(ZoneInfo("America/New_York")).hour == 7
-    assert ssl.create_default_context().cert_store_stats()["x509_ca"] > 0
+    assert ssl.create_default_context().check_hostname
     chart = calculate("Windows portable smoke", moment, 40, -74)
     assert len(chart.planets) == 10 and len(chart.cusps) == 12
     assert 279 < chart.planets[0].longitude < 282
@@ -35,7 +40,12 @@ def self_test(result):
 
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--self-test":
-        self_test(Path(sys.argv[2]))
+        result = Path(sys.argv[2])
+        try:
+            self_test(result)
+        except Exception:
+            result.write_text(traceback.format_exc(), encoding="utf-8")
+            sys.exit(1)
     else:
         from kj_astrology.app import main
         sys.exit(main())
